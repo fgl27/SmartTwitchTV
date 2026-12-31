@@ -430,6 +430,7 @@ public class PlayerActivity extends Activity {
                 SaveChannelIntent(intent);
             } else if (isDeeplinkIntent) {
                 SaveDeeplinkIntent(intent);
+                intent.setData(null);
             }
 
             userAgent = Util.getUserAgent(this, TAG);
@@ -1383,9 +1384,6 @@ public class PlayerActivity extends Activity {
 
         //Clear channel intent action to avoid calling the same again
         intent.setAction(null);
-        //clear deeplink intent Data to avoid calling the same again
-        intent.setData(null);
-        setIntent(intent);
 
         if (Tools.isConnected(this)) {
             if (AlreadyStarted) {
@@ -1400,6 +1398,10 @@ public class PlayerActivity extends Activity {
         } else if (AlreadyStarted) {
             ShowNoNetworkResumeWarning(isChannelIntent);
         }
+
+        // Clear the URI only after the handler has read it.
+        intent.setData(null);
+        setIntent(intent);
 
         StopNotificationService();
 
